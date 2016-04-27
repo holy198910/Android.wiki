@@ -1,5 +1,14 @@
      Activity.StartActivityForResult（）的说明如下，主要包含三点：
-     1)使用requestCode < 0时，相当于使用startActivity并不会接收到返回值。
+     1)使用requestCode < 0时，相当于使用startActivity并不会接收到返回值。调用代码如下
+    public void startActivity(Intent intent, @Nullable Bundle options) {
+        if (options != null) {
+            startActivityForResult(intent, -1, options);
+        } else {
+            // Note we want to go through this call for compatibility with
+            // applications that may have overridden the method.
+            startActivityForResult(intent, -1);
+        }
+    }
      2)当目标Activity的launchMode使用singlrTask时候，会立刻接收到一个cancel Result。
      3)在启动Activity的初始化阶段onCreate()和onResume()方法里面直接使用StartActivityForResult启动目标Activity时，启动Activity不会被呈现出来，直到收到返回的结果。防止闪屏。
      Launch an activity for which you would like a result when it finished.
